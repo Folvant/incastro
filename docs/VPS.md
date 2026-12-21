@@ -50,13 +50,63 @@ curl -fsS http://127.0.0.1:3159/healthz
 curl -fsS http://127.0.0.1:3159/api/build
 ```
 
-Do not install coding agents or run tasks under root. For your laptop, install the downloadable CLI and run it there. For a private VPS workspace, authenticate agents as your normal user and use an SSH tunnel:
+### Private VPS board
+
+The board runs on the VPS. The SSH tunnel runs on your laptop. Keep the board bound to `127.0.0.1:41863`. Never open port 41863 in the VPS firewall or proxy it through public Nginx.
+
+#### Start the board on the VPS
+
+Log in as `ubuntu` and authenticate your coding agents as that user. Do not run agents or PM2 as root. The ecosystem file starts only the public site (`incastro`). Start the private board separately using the package's `board` script, which disables browser launch:
 
 ```bash
-ssh -L 41863:127.0.0.1:41863 ubuntu@YOUR_SERVER_IP
+cd /project/incastro/incastro-mvp
+pm2 list
+pm2 start npm --name incastro-board -- run board
+pm2 status incastro-board
+pm2 logs incastro-board --lines 50 --nostream
 ```
 
-In another SSH session, run `incastro board --no-open` as that user. Open http://127.0.0.1:41863/app on your own computer. The local board must NEVER be the target of the public Nginx location.
+If `pm2 list` already shows `incastro-board`, skip the start command. Use `pm2 restart incastro-board` if it is stopped. Confirm the status is `online` and check the listener and HTTP response on the VPS:
+
+```bash
+ss -ltnp 'sport = :41863'
+curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:41863/app
+```
+
+Expect `127.0.0.1:41863` and HTTP `200`. Run `pm2 save` as `ubuntu` and follow section 3 for startup after reboot.
+
+#### Connect from your laptop
+
+Choose one forwarding method. Both connect a laptop-only listener to the board through SSH.
+
+**Windows PowerShell** — Open PowerShell on your laptop, outside any VPS shell. Replace `YOUR_SERVER_IP` with the VPS address:
+
+```powershell
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:41863:127.0.0.1:41863 ubuntu@YOUR_SERVER_IP
+```
+
+Authenticate and leave the window open. No shell prompt is expected with `-N`. Press Ctrl+C to disconnect.
+
+**Termius** — On your laptop, open Port Forwarding and create a new rule:
+
+1. Select **Local** forwarding and choose your VPS SSH host with user `ubuntu`.
+2. Set the local bind address to `127.0.0.1` and local port to `41863`.
+3. Set the destination host to `127.0.0.1` (as seen from the VPS) and destination port to `41863`.
+4. Save and start the rule. Keep it connected while using the board.
+
+Open [http://localhost:41863](http://localhost:41863) in your laptop browser.
+
+#### Troubleshoot `ERR_CONNECTION_REFUSED`
+
+1. **VPS** — Repeat the PM2 status, log, listener and curl checks above. If curl fails, fix the board first. For `EADDRINUSE`, identify the listener with `ss` and check for a manually started board before restarting PM2. Leave unrelated services alone.
+2. **Laptop** — If the VPS returns `200`, check that SSH is still connected or the Termius rule is active. Confirm both ports are `41863`. Try [http://127.0.0.1:41863/app](http://127.0.0.1:41863/app) if `localhost` resolves to IPv6.
+3. **Local port conflict** — If SSH reports “Address already in use”, run this in a second laptop PowerShell window:
+
+   ```powershell
+   Get-NetTCPConnection -LocalPort 41863 -State Listen | ForEach-Object { Get-Process -Id $_.OwningProcess }
+   ```
+
+   Reuse a working tunnel or close your duplicate forward and reconnect. If there is no listener, start the tunnel on the laptop.
 
 ## 3. PM2 startup
 
