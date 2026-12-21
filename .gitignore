@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+*.db*
+.incastro/
+test-results/
+public/assets/incastro-cli-*.tgz

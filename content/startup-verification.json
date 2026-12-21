@@ -1,0 +1,9 @@
+{
+  "version": "1.1.2",
+  "checkedAt": "2026-12-21T17:36:01.171Z",
+  "pm2Version": "7.1.4",
+  "originalFailureReproduced": true,
+  "correctedForkContainerHttpVerified": true,
+  "fullDaemonVerified": false,
+  "limit": "Full daemon Unix sockets unavailable in workspace; target VPS daemon and production domain still require verification."
+}

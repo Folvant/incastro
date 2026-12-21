@@ -1,0 +1,47 @@
+{
+  "version": "1.1.2",
+  "checkedAt": "2026-12-21T17:35:53.243Z",
+  "summary": "18 public routes and 510 internal links checked; 21 automated test cases passed.",
+  "checks": {
+    "publicRoutes": 18,
+    "internalLinks": 510,
+    "automatedTests": 21,
+    "workflow": "Real local Git/worktrees/SQLite with test-only agent and tracker fixtures",
+    "escrow": "Deployed and transacted on a local EVM; matching server state verified"
+  },
+  "productionVerified": false,
+  "notVerified": [
+    "Authenticated production agent calls",
+    "Authenticated live GitHub, Linear and Jira actions",
+    "Robinhood mainnet contract deployment and payments",
+    "VPS, DNS and HTTPS on incastro.site"
+  ],
+  "browserQA": {
+    "version": "1.1.1",
+    "verified": [
+      "Desktop homepage renders the open square particle sheet with shaded sphere sprites and outward radial motion",
+      "Centered workspace illustration and feature chapters render",
+      "Native scrolling switches feature chapters",
+      "Chapter navigation jumps to Work & payment",
+      "Both hero and feature sections inspected in Chromium"
+    ],
+    "notVerified": [
+      "GPU/WebGL rendering: cloud browser WebGL context is disabled",
+      "Mobile viewport and reduced-motion preference in browser",
+      "Authenticated external agent/ticket services",
+      "Mainnet wallet transactions",
+      "VPS, DNS and HTTPS on incastro.site"
+    ],
+    "referenceLimit": "The full public 31.9-second reference was inspected with timestamped frames. The 18\u201320s particle sequence informed geometry, framing and the approximately two-second cycle. This is a procedural reconstruction, not the original source animation.",
+    "method": "Cloud browser UI inspection of local preview"
+  },
+  "startupVerification": {
+    "version": "1.1.2",
+    "checkedAt": "2026-12-21T17:36:01.171Z",
+    "pm2Version": "7.1.4",
+    "originalFailureReproduced": true,
+    "correctedForkContainerHttpVerified": true,
+    "fullDaemonVerified": false,
+    "limit": "Full daemon Unix sockets unavailable in workspace; target VPS daemon and production domain still require verification."
+  }
+}

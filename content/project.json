@@ -1,0 +1,7 @@
+{
+  "project": "incastro",
+  "version": "1.1.2",
+  "domain": "incastro.site",
+  "publicPort": 3159,
+  "localPort": 41863
+}

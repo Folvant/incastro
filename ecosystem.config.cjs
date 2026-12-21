@@ -1,0 +1,1 @@
+module.exports={apps:[{name:'incastro',cwd:'/project/incastro/incastro-mvp',script:'src/start-public.js',node_args:'--env-file-if-exists=.env',instances:1,exec_mode:'fork',env:{NODE_ENV:'production',HOST:'127.0.0.1',PORT:3159},max_memory_restart:'300M',time:true,kill_timeout:5000}]};

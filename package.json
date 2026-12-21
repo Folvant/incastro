@@ -1,0 +1,48 @@
+{
+  "name": "incastro",
+  "version": "1.1.2",
+  "description": "Local-first coding workspace with approved milestone payments",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "incastro": "bin/incastro.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/start-public.js",
+    "board": "node --env-file-if-exists=.env bin/incastro.js board --no-open",
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "check": "node scripts/check.mjs",
+    "test:contracts": "node --test test/contracts.test.js",
+    "package": "node scripts/package.mjs",
+    "dev": "HOST=0.0.0.0 node src/start-public.js"
+  },
+  "dependencies": {
+    "ethers": "6.18.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "ganache": "7.9.2",
+    "playwright": "1.66.1",
+    "solc": "0.8.30"
+  },
+  "license": "MIT",
+  "files": [
+    "src",
+    "bin",
+    "board",
+    "public/assets/*.css",
+    "public/assets/*.js",
+    "public/assets/*.svg",
+    "public/assets/escrow.json",
+    "content",
+    "contracts",
+    "docs",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ]
+}

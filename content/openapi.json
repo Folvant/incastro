@@ -1,0 +1,239 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Incastro public and local APIs",
+    "version": "1.1.2",
+    "description": "Local endpoints exist only on http://127.0.0.1:41863 and require x-token. Public site endpoints cannot run local tasks."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:41863",
+      "description": "Local workspace"
+    },
+    {
+      "url": "https://incastro.site",
+      "description": "Public read endpoints only"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "localToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-token"
+      }
+    }
+  },
+  "paths": {
+    "/api/build": {
+      "get": {
+        "summary": "Release identity",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        }
+      }
+    },
+    "/api/stats": {
+      "get": {
+        "summary": "Public statistics with explicit no-data reason",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "summary": "Feature source of truth",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        }
+      }
+    },
+    "/api/verification": {
+      "get": {
+        "summary": "Verification record",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        }
+      }
+    },
+    "/api/state": {
+      "get": {
+        "summary": "Private local workspace state",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        },
+        "security": [
+          {
+            "localToken": []
+          }
+        ]
+      }
+    },
+    "/api/tasks": {
+      "post": {
+        "summary": "Create local task",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        },
+        "security": [
+          {
+            "localToken": []
+          }
+        ]
+      }
+    },
+    "/api/projects": {
+      "post": {
+        "summary": "Register repository",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        },
+        "security": [
+          {
+            "localToken": []
+          }
+        ]
+      }
+    },
+    "/api/gates/{id}": {
+      "post": {
+        "summary": "Decide approval",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "localToken": []
+          }
+        ]
+      }
+    },
+    "/api/agreements": {
+      "post": {
+        "summary": "Create work agreement",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        },
+        "security": [
+          {
+            "localToken": []
+          }
+        ]
+      }
+    },
+    "/api/agreements/{id}/sync": {
+      "post": {
+        "summary": "Verify contract state",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Local session required"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "localToken": []
+          }
+        ]
+      }
+    }
+  }
+}

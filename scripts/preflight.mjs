@@ -1,0 +1,5 @@
+import {spawn} from 'node:child_process';
+import path from 'node:path';
+const child=spawn(process.execPath,['src/start-public.js','--host','127.0.0.1','--port','0'],{cwd:path.resolve(import.meta.dirname,'..'),env:process.env,stdio:['ignore','pipe','pipe']});
+let output='',error='';child.stdout.on('data',d=>output+=d);child.stderr.on('data',d=>error+=d);
+try{let port;for(let i=0;i<60;i++){const m=output.match(/public site on 127\.0\.0\.1:(\d+)/);if(m){port=Number(m[1]);break;}if(child.exitCode!==null)throw new Error('Staged server exited: '+error);await new Promise(r=>setTimeout(r,100));}if(!port)throw new Error('Staged startup timed out: '+error);for(const p of ['/healthz','/api/build','/sitemap.xml','/llms.txt','/']){const res=await fetch('http://127.0.0.1:'+port+p,{signal:AbortSignal.timeout(2000)});if(!res.ok)throw new Error('Preflight failed: '+p);}console.log('Staged executable HTTP startup and public routes passed');}finally{if(child.exitCode===null){const done=new Promise(r=>child.once('exit',r));child.kill();await done;}}

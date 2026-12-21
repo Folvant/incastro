@@ -1,0 +1,131 @@
+{
+  "version": "1.1.2",
+  "domain": "https://incastro.site",
+  "token": {
+    "ticker": "INCASTRO",
+    "address": null,
+    "launchpad": null
+  },
+  "features": [
+    {
+      "id": "local-first",
+      "name": "Local-first workspace",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Install on your computer; local state stays in ~/.incastro."
+    },
+    {
+      "id": "agents",
+      "name": "Coding agents",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Install and authenticate Claude Code, Codex CLI, Gemini CLI, or run Ollama."
+    },
+    {
+      "id": "workflow",
+      "name": "Nine-stage workflow",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Register a repository and its test command."
+    },
+    {
+      "id": "branches",
+      "name": "Isolated branches",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Git repository with an initial commit."
+    },
+    {
+      "id": "approval",
+      "name": "Human approval",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Local board or CLI; plan and push gates enabled by default."
+    },
+    {
+      "id": "checkpoints",
+      "name": "Persistent checkpoints",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Writable private local state directory."
+    },
+    {
+      "id": "dashboard",
+      "name": "Local dashboard",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Run incastro board; localhost port 41863."
+    },
+    {
+      "id": "tickets",
+      "name": "GitHub, Linear and Jira tickets",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Use your own gh login or configure tracker credentials locally."
+    },
+    {
+      "id": "recurring",
+      "name": "Recurring jobs and objectives",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Keep the local runner open; each run uses normal approval gates."
+    },
+    {
+      "id": "budgets",
+      "name": "Work budgets",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Create a work agreement with customer, payee and exact ETH amounts."
+    },
+    {
+      "id": "criteria",
+      "name": "Acceptance criteria",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Specify criteria per milestone and attach completed task evidence."
+    },
+    {
+      "id": "milestones",
+      "name": "Milestone tracking",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Create 1\u201324 sequential milestones."
+    },
+    {
+      "id": "escrow",
+      "name": "Locked payments",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Deploy release contract, verify bytecode, configure network, fund with customer wallet."
+    },
+    {
+      "id": "settlement",
+      "name": "Payments after acceptance",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Payee submits receipt; customer accepts in wallet; recipient withdraws released funds."
+    },
+    {
+      "id": "history",
+      "name": "Work history",
+      "status": "Planned",
+      "implemented": true,
+      "productionVerified": false,
+      "requirement": "Real local events plus confirmed chain reads; no sample records."
+    }
+  ]
+}

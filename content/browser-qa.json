@@ -1,0 +1,21 @@
+{
+  "version": "1.1.1",
+  "verified": [
+    "Desktop homepage renders the open square particle sheet with shaded sphere sprites and outward radial motion",
+    "Centered workspace illustration and feature chapters render",
+    "Native scrolling switches feature chapters",
+    "Chapter navigation jumps to Work & payment",
+    "Both hero and feature sections inspected in Chromium"
+  ],
+  "notVerified": [
+    "GPU/WebGL rendering: cloud browser WebGL context is disabled",
+    "Mobile viewport and reduced-motion preference in browser",
+    "Authenticated external agent/ticket services",
+    "Mainnet wallet transactions",
+    "VPS, DNS and HTTPS on incastro.site"
+  ],
+  "referenceLimit": "The full public 31.9-second reference was inspected with timestamped frames. The 18\u201320s particle sequence informed geometry, framing and the approximately two-second cycle. This is a procedural reconstruction, not the original source animation.",
+  "method": "Cloud browser UI inspection of local preview",
+  "inheritedVisualVersion": "1.1.1",
+  "releaseVersion": "1.1.2"
+}
